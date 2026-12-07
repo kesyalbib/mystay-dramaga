@@ -1,15 +1,17 @@
 <?php
-$host = 'localhost';
-$dbname = 'mystay_dramaga';
-$user = 'postgres';
-$password = 'kesya123';
+$host     = getenv('DB_HOST') ?: 'localhost';
+$port     = getenv('DB_PORT') ?: '5432';
+$dbname   = getenv('DB_NAME') ?: 'mystay_dramaga';
+$user     = getenv('DB_USER') ?: 'postgres';
+$password = getenv('DB_PASS') ?: 'password_lokal_kamu';
+$sslmode  = getenv('DB_SSLMODE') ?: 'prefer'; // Cloud seperti Neon wajib 'require'
 
-$conn = pg_connect("host=$host dbname=$dbname user=$user password=$password");
+$conn_str = "host=$host port=$port dbname=$dbname user=$user password=$password sslmode=$sslmode";
+$conn = pg_connect($conn_str);
+
 if (!$conn) {
     die("Koneksi database gagal: " . pg_last_error());
 }
-
-pg_query($conn, "SET search_path TO public");
 
 if (!function_exists('h')) {
     function h($value) {
